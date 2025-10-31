@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup Form Validator</title>
+  <style>
+    /* ==== Reset ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==== Body and Animated Background ==== */
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(270deg, #ff6b6b, #5f27cd, #10ac84, #d6a742);
+  background-size: 800% 800%;
+  animation: gradientShift 15s ease infinite;
+  /* height: 100%; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ==== Glass Form ==== */
+.form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 18em;
+  height: 29em;
+}
+
+form {
+  width: 100%;
+  height: 100%;
+  /* background: black; */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: rgba(243, 243, 243, 0.26);
+  backdrop-filter: blur(15px);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 0 30px rgba(255,255,255,0.2);
+  color: rgb(255, 255, 255);
+  transition: 0.4s;
+  
+}
+
+form:hover {
+  transform: scale(1.02);
+  z-index: 1;
+}
+
+h2 {
+  text-align: center;
+  margin: 0 0 30px 0;
+  letter-spacing: 1px;
+}
+
+/* ==== Inputs ==== */
+.input-group {
+  margin: 0 0 1em 0;
+  position: relative;
+}
+
+label {
+  /* font-size: 1em; */
+  font-weight: 500;
+  margin: 0 0 0.65em 0;
+  /* font-size: clamp(1.5rem, 1vw, 2rem); */
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  outline: none;
+  margin-top: 5px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.2);
+  color: rgb(41, 40, 40);
+}
+
+input:focus {
+  background: rgba(255,255,255,0.3);
+}
+
+small {
+  color: #982424;
+  font-size: 12px;
+  visibility: hidden;
+}
+
+/* ==== Button ==== */
+button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: #10ac84;
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+  margin: 2em 0 0 0;
+}
+
+button:hover {
+  background: #1dd1a1b9;
+}
+
+/* ==== Success / Error Feedback ==== */
+.input-group.success input {
+  border: 2px solid #1dd1a1;
+}
+
+.input-group.error input {
+  border: 2px solid #982424;
+}
+
+.input-group.error small {
+  visibility: visible;
+}
+
+
+
+/* Style for mobile i.e 0px to 479px */
+@media (min-width: 480px) {
+/* Style for Tablet adjustment i.e 480px to 787px */
+  .form-container {
+  width: 300px;
+  }
+  form {
+    height: 430px;
+    font-size: 0.89rem;
+  }
+  input {
+    font-size: 0.78rem;
+  }
+}
+
+@media (min-width: 768px) {
+/* Style for Desktop adjustment i.e 787px to 1023px */
+  .form-container {
+  width: 350px;
+  }
+  form {
+    height: 460px;
+    font-size: 1rem;
+  }
+  input {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .form-container {
+  width: 360px;
+  }
+  form {
+    height: 450px;
+    font-size: 1rem;
+  }
+  input {
+    font-size: 1rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <section class="background">
+
+  <div class="form-container">
+    <form id="signupForm">
+      <h2>Sign Up</h2>
+
+      <!-- The <input> can be nested in <labal> for it to be asssociated with the from field  or provide a "for" attribute on the <label> that matches a form field id.-->
+
+      <div class="input-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter username" autocomplete="username">
+        <small></small>
+      </div>
+
+      <!--To not prevent the browser from correctly autofilling the form. I provided an autocomplete attribute to form field that has an id attribute-->
+
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter email" autocomplete="email">
+        <small></small>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" autocomplete="new-password">
+        <small></small>
+      </div>
+
+      <button type="submit">Create Account</button>
+    </form>
+  </div>
+
+  </section>
+  <script>
+    const form = document.getElementById('signupForm');
+    const username = document.getElementById('username');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      validateInputs();
+    });
+
+    function validateInputs() {
+      const usernameVal = username.value.trim();
+      const emailVal = email.value.trim();
+      const passwordVal = password.value.trim();
+
+      if (usernameVal === "") {
+        setError(username, "Username is required");
+      } else if (usernameVal.length < 3) {
+        setError(username, "Username must be at least 3 characters");
+      } else {
+        setSuccess(username);
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (emailVal === "") {
+        setError(email, "Email is required");
+      } else if (!emailPattern.test(emailVal)) {
+        setError(email, "Enter a valid email");
+      } else {
+        setSuccess(email);
+      }
+
+      const passwordPattern = /^(?=.*[A-Z])(?=.*\d).{6,}$/;
+      if (passwordVal === "") {
+        setError(password, "Password is required");
+      } else if (!passwordPattern.test(passwordVal)) {
+        setError(password, "Must include 1 uppercase & number (min 6 chars)");
+      } else {
+        setSuccess(password);
+      }
+    }
+
+    function setError(input, message) {
+      const parent = input.parentElement;
+      const small = parent.querySelector('small');
+      parent.classList.add('error');
+      parent.classList.remove('success');
+      small.innerText = message;
+    }
+
+    function setSuccess(input) {
+      const parent = input.parentElement;
+      const small = parent.querySelector('small');
+      parent.classList.add('success');
+      parent.classList.remove('error');
+      small.innerText = "";
+    }
+  </script>
+</body>
+</html>
